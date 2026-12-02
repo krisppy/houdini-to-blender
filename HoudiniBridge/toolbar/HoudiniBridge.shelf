@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+  <!-- Houdini to Blender Shelf & Tools for Houdini 20.5 - 22.0+ -->
+  <toolshelf name="houdini_bridge_shelf" label="Houdini to Blender">
+    <memberTool name="houdini_bridge_open"/>
+    <memberTool name="houdini_bridge_reload"/>
+  </toolshelf>
+
+  <tool name="houdini_bridge_open" label="Houdini to Blender" icon="MISC_python">
+    <helpText><![CDATA[Open the Houdini to Blender two-way bridge Python Panel.]]></helpText>
+    <script scriptType="python"><![CDATA[import houdini_bridge_hou
+houdini_bridge_hou.open_floating_panel()
+]]></script>
+  </tool>
+
+  <tool name="houdini_bridge_reload" label="Reload Bridge" icon="BUTTONS_reload">
+    <helpText><![CDATA[Hot-reload Houdini to Blender Python modules without restarting Houdini.]]></helpText>
+    <script scriptType="python"><![CDATA[import houdini_bridge_hou
+houdini_bridge_hou.reload_modules()
+]]></script>
+  </tool>
+</shelfDocument>

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 Questions, Ideas & General Discussion"
+    url: "https://github.com/krisppy/houdini-to-blender/discussions"
+    about: "Ask how-to questions, share renders/workflows, or brainstorm ideas in GitHub Discussions."

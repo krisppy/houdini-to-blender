@@ -1,0 +1,29 @@
+name: "Feature Request"
+description: "Suggest a new feature or improvement"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary / Problem"
+      description: "What workflow problem or limitation are you trying to solve?"
+      placeholder: "It would be great if..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed Solution"
+      description: "How would you like this feature to work?"
+      placeholder: "Add an option or button that..."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Additional Context / Mockups"
+      description: "Add any screenshots, reference links, or examples here."
+      placeholder: "Optional screenshots or examples..."
+    validations:
+      required: false

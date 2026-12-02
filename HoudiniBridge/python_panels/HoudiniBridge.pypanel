@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- Houdini to Blender Python Panel definition for Houdini 20.5 - 22.0+ -->
+  <interface name="houdini_bridge_panel" label="Houdini to Blender"
+             icon="MISC_python" help_url="">
+    <script><![CDATA[import houdini_bridge_hou.ui_panel as _hb_ui
+
+theHoudiniBridgePanel = None
+
+def onCreateInterface():
+    global theHoudiniBridgePanel
+    theHoudiniBridgePanel = _hb_ui.HoudiniBridgePanel()
+    return theHoudiniBridgePanel
+
+def onDestroyInterface():
+    global theHoudiniBridgePanel
+    if theHoudiniBridgePanel is not None:
+        try:
+            theHoudiniBridgePanel.shutdown()
+        except Exception:
+            pass
+        try:
+            theHoudiniBridgePanel.close()
+        except Exception:
+            pass
+        theHoudiniBridgePanel = None
+]]></script>
+    <includeInPaneTabMenu menu_position="202" create_separator="false"/>
+  </interface>
+</pythonPanelDocument>

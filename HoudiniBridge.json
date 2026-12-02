@@ -1,0 +1,8 @@
+{
+    "env": [
+        {
+            "HOUDINIBRIDGE_ROOT": "$HOUDINI_PACKAGE_PATH/HoudiniBridge"
+        }
+    ],
+    "hpath": "$HOUDINIBRIDGE_ROOT"
+}
