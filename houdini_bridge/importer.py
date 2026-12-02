@@ -73,7 +73,7 @@ def _rematch_materials_on_objects(objects):
 
 
 def _ensure_cd_color_material(objects):
-    """Wire a `Cd` vertex/point color attribute node when imported meshes carry `Cd`."""
+    """Wire a `Cd` vertex/point color attribute node when imported meshes carry `Cd` or OBJ `Color`."""
     import bpy  # type: ignore
 
     wired = 0
@@ -81,7 +81,22 @@ def _ensure_cd_color_material(objects):
         if obj.type != "MESH" or not obj.data:
             continue
         attrs = getattr(obj.data, "color_attributes", None)
-        if not attrs or "Cd" not in attrs:
+        if not attrs:
+            continue
+
+        attr_name = ""
+        if "Cd" in attrs:
+            attr_name = "Cd"
+        else:
+            for cand in ("Color", "displayColor"):
+                if cand in attrs:
+                    try:
+                        attrs[cand].name = "Cd"
+                        attr_name = "Cd"
+                    except Exception:
+                        attr_name = cand
+                    break
+        if not attr_name:
             continue
 
         mat = obj.active_material
@@ -100,12 +115,12 @@ def _ensure_cd_color_material(objects):
             continue
 
         attr_node = next(
-            (n for n in nt.nodes if n.type == "ATTRIBUTE" and n.attribute_name == "Cd"),
+            (n for n in nt.nodes if n.type == "ATTRIBUTE" and n.attribute_name == attr_name),
             None,
         )
         if attr_node is None:
             attr_node = nt.nodes.new("ShaderNodeAttribute")
-            attr_node.attribute_name = "Cd"
+            attr_node.attribute_name = attr_name
             attr_node.location = (bsdf.location.x - 260, bsdf.location.y + 80)
         nt.links.new(attr_node.outputs["Color"], bsdf.inputs["Base Color"])
         wired += 1
@@ -246,7 +261,11 @@ def _import_obj(context, payload, col, match_materials=True):
         _move_to_collection(obj, col)
 
     rematched = _rematch_materials_on_objects(imported) if match_materials else 0
-    return True, f"Imported {len(imported)} OBJ object(s) ({rematched} material(s) rematched)", imported
+    cd_wired = _ensure_cd_color_material(imported)
+    extra = [f"{rematched} material(s) rematched"]
+    if cd_wired:
+        extra.append(f"{cd_wired} Cd shader(s) wired")
+    return True, f"Imported {len(imported)} OBJ object(s) ({', '.join(extra)})", imported
 
 
 def _import_obj_pc2(context, payload, col, match_materials=True):
@@ -295,7 +314,9 @@ def _import_obj_pc2(context, payload, col, match_materials=True):
             mod.frame_start = float(f_start)
 
     rematched = _rematch_materials_on_objects(imported) if match_materials else 0
-    return True, f"Imported animated OBJ+PC2 ({len(imported)} obj, start {f_start}, {rematched} mat(s) rematched)", imported
+    cd_wired = _ensure_cd_color_material(imported)
+    cd_note = f", {cd_wired} Cd shader(s) wired" if cd_wired else ""
+    return True, f"Imported animated OBJ+PC2 ({len(imported)} obj, start {f_start}, {rematched} mat(s) rematched{cd_note})", imported
 
 
 def _import_abc(context, payload, col, match_materials=True):

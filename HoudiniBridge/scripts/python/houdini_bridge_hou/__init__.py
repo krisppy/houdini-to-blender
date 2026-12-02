@@ -2,12 +2,18 @@
 
 import importlib
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 APP_NAME = "Houdini to Blender"
 
 
 def reload_modules():
     """Hot-reload all Houdini to Blender Python modules in dependency order."""
+    import sys
+
+    root_mod = sys.modules.get("houdini_bridge_hou")
+    if root_mod is not None:
+        importlib.reload(root_mod)
+
     for name in (
         "houdini_bridge_hou.protocol",
         "houdini_bridge_hou.bridge_receiver",
