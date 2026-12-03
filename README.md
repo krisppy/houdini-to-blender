@@ -1,6 +1,6 @@
 ![Houdini to Blender Banner](assets/houdini-to-blender-banner.jpg)
 
-# Houdini to Blender — Two-Way Bridge (`v1.1.0`)
+# Houdini to Blender — Two-Way Bridge (`v1.1.1`)
 
 **Houdini to Blender** is an open-source (GPL-3.0-or-later), zero-AI, two-way localhost TCP bridge between **SideFX Houdini** (`20.5` – `22.0+`) and **Blender** (`4.2 LTS` – `5.3+`).
 
@@ -38,9 +38,9 @@ In **Auto (Smart)** mode, the Houdini sender automatically picks `.vdb` for volu
 
 ## Installation
 
-### 1. Blender Extension (`houdini-to-blender_BLENDER-addon-v1.1.0.zip`)
+### 1. Blender Extension (`houdini-to-blender_BLENDER-addon-v1.1.1.zip`)
 1. Open Blender (`4.2+`), go to **Edit → Preferences → Get Extensions** (or **Add-ons → Install from Disk**).
-2. Install `houdini-to-blender_BLENDER-addon-v1.1.0.zip` and enable **Houdini to Blender**.
+2. Install `houdini-to-blender_BLENDER-addon-v1.1.1.zip` and enable **Houdini to Blender**.
 3. Open the 3D Viewport N-panel (`N`) → **Houdini** tab (listener starts on `127.0.0.1:19897` automatically).
 
 ### 2. Houdini Package (`houdini-to-blender_HOUDINI-package-v1.1.0.zip`)
