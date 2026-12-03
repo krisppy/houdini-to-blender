@@ -12,7 +12,10 @@
 > [!NOTE]
 > Looking for an in-Houdini AI assistant? Check out **[HoudiPal](https://github.com/krisppy/HoudiPal)** — our separate, standalone `PySide6` AI co-pilot for Houdini.
 
-![Houdini to Blender Cinema Slate N-Panel](assets/houdini-to-blender-n-panel.png)
+<p align="center">
+  <img src="assets/houdini-to-blender-n-panel.png" alt="Houdini to Blender Cinema Slate N-Panel" width="340" />
+  <img src="assets/houdini-to-blender-hou-panel.png" alt="Houdini Bridge Qt Panel in Houdini" width="340" />
+</p>
 
 ## Key Features
 
