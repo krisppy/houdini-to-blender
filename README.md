@@ -4,6 +4,8 @@
 
 **Houdini to Blender** is an open-source (GPL-3.0-or-later), zero-AI, two-way localhost TCP bridge between **SideFX Houdini** (`20.5` – `22.0+`) and **Blender** (`4.2 LTS` – `5.3+`).
 
+> **Support Development ($3+ on Gumroad):** Houdini to Blender is open-source (GPL-3.0). If it saves you time in your pipeline, please consider picking it up for **$3+ on [Gumroad](https://pkrisppy.gumroad.com/l/kklyg)** — every purchase directly helps support ongoing maintenance and new free 3D tools.
+
 - **Blender Side (`houdini_bridge`):** Studio **Cinema Slate** floating viewport card (`gpu` + `blf`, with 1-click Classic Panel fallback) + manifest-backed GitHub Releases `updater.py`.
 - **Houdini Side (`HoudiniBridge`):** Native Houdini Qt (`PySide6`) dockable Python Panel + shelf tools.
 
