@@ -3,7 +3,7 @@
 bl_info = {
     "name": "Houdini to Blender",
     "author": "Kris Pruekvimolphan",
-    "version": (1, 1, 0),
+    "version": (1, 1, 1),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Houdini",
     "description": "Two-way Houdini <-> Blender bridge over localhost TCP with Cinema Slate UI, OpenVDB Pyro shader wiring, and in-place reload",

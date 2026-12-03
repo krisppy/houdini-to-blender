@@ -175,6 +175,8 @@ def note_panel_drawn(context):
     if not _STATE["was_visible"]:
         _STATE["was_visible"] = True
         area.tag_redraw()
+    if not _STATE["modal_alive"] and not bpy.app.timers.is_registered(_wake_modal_once):
+        bpy.app.timers.register(_wake_modal_once, first_interval=0.0)
 
 
 def _area_shows_card(context, area) -> bool:
@@ -1232,6 +1234,9 @@ class HOUDINIBRIDGE_OT_CinemaCardModal(bpy.types.Operator):
             if _STATE["was_visible"]:
                 _STATE["was_visible"] = False
                 _tag_redraw_all()
+            if not _any_viewport_showing():
+                _STATE["modal_alive"] = False
+                return {"CANCELLED", "PASS_THROUGH"}
             return {"PASS_THROUGH"}
 
         if not _STATE["was_visible"]:
@@ -1350,23 +1355,36 @@ def _keep_alive_timer():
         _STATE["was_visible"] = up
         _tag_redraw_all()
 
-    if not _STATE["modal_alive"]:
-        try:
-            for win in bpy.context.window_manager.windows:
-                for area in win.screen.areas:
-                    if area.type != "VIEW_3D":
-                        continue
-                    reg = next((r for r in area.regions if r.type == "WINDOW"), None)
-                    if reg is None:
-                        continue
-                    with bpy.context.temp_override(window=win, area=area, region=reg):
-                        bpy.ops.houdini_bridge.cinema_card_modal("INVOKE_DEFAULT")
-                    break
-                if _STATE["modal_alive"]:
-                    break
-        except Exception:
-            pass
+    if up and not _STATE["modal_alive"]:
+        _start_modal_if_needed()
+    elif not up and _STATE["modal_alive"]:
+        _STATE["token"] += 1
+        _STATE["modal_alive"] = False
     return 0.2
+
+
+def _start_modal_if_needed():
+    try:
+        for win in bpy.context.window_manager.windows:
+            for area in win.screen.areas:
+                if area.type != "VIEW_3D":
+                    continue
+                reg = next((r for r in area.regions if r.type == "WINDOW"), None)
+                if reg is None:
+                    continue
+                with bpy.context.temp_override(window=win, area=area, region=reg):
+                    bpy.ops.houdini_bridge.cinema_card_modal("INVOKE_DEFAULT")
+                break
+            if _STATE["modal_alive"]:
+                break
+    except Exception:
+        pass
+
+
+def _wake_modal_once():
+    if not _STATE["quit"] and _any_viewport_showing() and not _is_modal_running():
+        _start_modal_if_needed()
+    return None
 
 
 def _remove_stale_handle():

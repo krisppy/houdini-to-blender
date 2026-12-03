@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "houdini_bridge"
-version = "1.1.0"
+version = "1.1.1"
 name = "Houdini to Blender"
 tagline = "Two-way Houdini <-> Blender bridge over localhost TCP with Cinema Slate UI, OpenVDB Pyro shader wiring, and in-place reload"
 maintainer = "Kris Pruekvimolphan"
