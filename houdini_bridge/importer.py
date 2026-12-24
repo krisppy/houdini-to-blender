@@ -319,18 +319,95 @@ def _import_obj_pc2(context, payload, col, match_materials=True):
     return True, f"Imported animated OBJ+PC2 ({len(imported)} obj, start {f_start}, {rematched} mat(s) rematched{cd_note})", imported
 
 
+def _collect_scene_objects_for_abc(col, scene_name):
+    """Find existing objects in `col` belonging to `scene_name` (tagged, CacheFile-linked, or name-matched)."""
+    import bpy  # type: ignore
+
+    tagged_cfs = {
+        cf
+        for cf in bpy.data.cache_files
+        if cf.get("houdini_scene_name") == scene_name
+    }
+    matched = []
+    for obj in list(col.objects):
+        if obj.get("houdini_scene_name") == scene_name:
+            matched.append(obj)
+            continue
+        uses_tagged_cf = any(
+            getattr(mod, "cache_file", None) in tagged_cfs
+            for mod in getattr(obj, "modifiers", ())
+        ) or any(
+            getattr(con, "cache_file", None) in tagged_cfs
+            for con in getattr(obj, "constraints", ())
+        )
+        if uses_tagged_cf:
+            matched.append(obj)
+            continue
+        if (
+            obj.name == scene_name
+            or obj.name.startswith(f"{scene_name}.")
+            or obj.name.startswith(f"{scene_name}_")
+        ):
+            matched.append(obj)
+    return matched
+
+
+def _snapshot_materials(objects):
+    """Snapshot material slots by object name and base name before replacing objects."""
+    snap = {}
+    for obj in objects:
+        if obj.type != "MESH" or not obj.data or not hasattr(obj.data, "materials"):
+            continue
+        mats = [m for m in obj.data.materials if m is not None]
+        if not mats:
+            continue
+        snap[obj.name] = mats
+        base = _strip_numeric_suffix(obj.name)
+        snap.setdefault(base, mats)
+    return snap
+
+
+def _restore_snapshotted_materials(objects, snapshot):
+    """Restore snapshotted materials onto newly imported objects that have no materials."""
+    if not snapshot:
+        return 0
+    restored = 0
+    for obj in objects:
+        if obj.type != "MESH" or not obj.data or not hasattr(obj.data, "materials"):
+            continue
+        if len(obj.data.materials) > 0:
+            continue
+        mats = snapshot.get(obj.name) or snapshot.get(_strip_numeric_suffix(obj.name))
+        if not mats:
+            continue
+        for mat in mats:
+            obj.data.materials.append(mat)
+        restored += 1
+    return restored
+
+
 def _import_abc(context, payload, col, match_materials=True):
     import bpy  # type: ignore
 
     filepath = payload["filepath"]
     scene_name = payload.get("scene_name") or "houdini_abc"
 
-    # Check for existing CacheFile matching this scene_name for in-place Alembic reload
-    for cf in bpy.data.cache_files:
-        if cf.get("houdini_scene_name") == scene_name:
-            cf.filepath = filepath
-            cf.update_tag()
-            return True, f"Reloaded Alembic cache '{scene_name}' in-place", []
+    old_objs = _collect_scene_objects_for_abc(col, scene_name)
+    mat_snapshot = _snapshot_materials(old_objs) if match_materials else {}
+
+    for old in old_objs:
+        try:
+            bpy.data.objects.remove(old, do_unlink=True)
+        except Exception:
+            pass
+
+    # Clean up orphaned CacheFiles for this scene_name so stale caches don't accumulate
+    for cf in list(bpy.data.cache_files):
+        if cf.get("houdini_scene_name") == scene_name and cf.users == 0:
+            try:
+                bpy.data.cache_files.remove(cf)
+            except Exception:
+                pass
 
     kwargs = _filter_op_kwargs(
         bpy.ops.wm.alembic_import,
@@ -339,6 +416,7 @@ def _import_abc(context, payload, col, match_materials=True):
             "as_background_job": False,
         },
     )
+    before_objs = set(bpy.data.objects)
     before_cf = set(bpy.data.cache_files)
     res = bpy.ops.wm.alembic_import(**kwargs)
     if "CANCELLED" in res:
@@ -348,19 +426,30 @@ def _import_abc(context, payload, col, match_materials=True):
         if cf not in before_cf:
             cf["houdini_scene_name"] = scene_name
 
-    imported = list(getattr(context, "selected_objects", ()) or ())
+    imported = [o for o in bpy.data.objects if o not in before_objs]
+    if not imported:
+        imported = list(getattr(context, "selected_objects", ()) or ())
+
     for obj in imported:
+        obj["houdini_scene_name"] = scene_name
         _move_to_collection(obj, col)
 
+    restored = _restore_snapshotted_materials(imported, mat_snapshot) if match_materials else 0
     rematched = _rematch_materials_on_objects(imported) if match_materials else 0
     cd_wired = _ensure_cd_color_material(imported)
+    if getattr(context, "view_layer", None) is not None:
+        context.view_layer.update()
+
     extra = []
+    if restored:
+        extra.append(f"{restored} material(s) kept")
     if rematched:
         extra.append(f"{rematched} material(s) rematched")
     if cd_wired:
         extra.append(f"{cd_wired} Cd shader(s) wired")
     suffix = f" ({', '.join(extra)})" if extra else ""
-    return True, f"Imported {len(imported)} Alembic object(s){suffix}", imported
+    verb = "Updated" if old_objs else "Imported"
+    return True, f"{verb} {len(imported)} Alembic object(s){suffix}", imported
 
 
 def rematch_scene_materials(context):

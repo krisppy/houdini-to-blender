@@ -87,7 +87,7 @@ class HOUDINIBRIDGE_PT_CardHostPanel(bpy.types.Panel):
 
 
 class HOUDINIBRIDGE_PT_MainPanel(bpy.types.Panel):
-    bl_label = "Houdini to Blender (v1.1.0)"
+    bl_label = f"Houdini to Blender (v{cinema_ui.VERSION_STR})"
     bl_idname = "HOUDINIBRIDGE_PT_MainPanel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"

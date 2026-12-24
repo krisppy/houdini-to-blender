@@ -16,8 +16,10 @@ import bpy
 import gpu
 from gpu_extras.batch import batch_for_shader
 
+from . import bl_info
+
 TAB_NAME = "Houdini"
-VERSION_STR = "1.1.0"
+VERSION_STR = ".".join(str(x) for x in bl_info.get("version", (1, 1, 2)))
 CARD_WIDTH = 286.0
 TAB_STRIP_W = 26.0
 PAD = 14.0
