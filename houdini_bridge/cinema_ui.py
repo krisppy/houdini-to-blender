@@ -18,7 +18,7 @@ from gpu_extras.batch import batch_for_shader
 
 from . import bl_info
 
-TAB_NAME = "Houdini"
+TAB_NAME = "H2B"
 VERSION_STR = ".".join(str(x) for x in bl_info.get("version", (1, 1, 2)))
 CARD_WIDTH = 286.0
 TAB_STRIP_W = 26.0
@@ -155,7 +155,7 @@ def _current_tab_name() -> str:
     """Return the live bl_category (respects CleanPanels / Simple Tabs renames)."""
     try:
         from . import ui
-        cat = getattr(ui.HOUDINIBRIDGE_PT_CardHostPanel, "bl_category", "")
+        cat = getattr(ui.KPH2B_PT_CardHostPanel, "bl_category", "")
         if cat:
             return cat
     except Exception:
@@ -674,7 +674,7 @@ def _build_card(context, region):
         listening=listening,
         c4d_online=houdini_online,
         subtitle=subtitle,
-        act=("op", "houdini_bridge.open_release_page") if has_upd else None,
+        act=("op", "kp_h2b.open_release_page") if has_upd else None,
     )
 
     # --- 1. BRIDGE & TRANSPORT PANEL ---
@@ -687,13 +687,13 @@ def _build_card(context, region):
             "rect": (inner_l, y[0] - 26.0, half_w, 26.0),
             "text": "Stop Listener" if listening else "Start Listener",
             "active": listening,
-            "act": ("op", "houdini_bridge.toggle_listener"),
+            "act": ("op", "kp_h2b.toggle_listener"),
         })
         widgets.append({
             "kind": "btn",
             "rect": (inner_l + half_w + 5.0, y[0] - 26.0, half_w, 26.0),
             "text": "Ping Houdini",
-            "act": ("op", "houdini_bridge.ping_houdini"),
+            "act": ("op", "kp_h2b.ping_houdini"),
         })
         y[0] -= 26.0 + 7.0
 
@@ -706,7 +706,7 @@ def _build_card(context, region):
             text=push_lbl,
             enabled=sel_count > 0,
             tip="push",
-            act=("op", "houdini_bridge.push_selected"),
+            act=("op", "kp_h2b.push_selected"),
         )
 
         has_last = bool(wm.houdini_last_filepath)
@@ -715,14 +715,14 @@ def _build_card(context, region):
             "rect": (inner_l, y[0] - 24.0, half_w, 24.0),
             "text": "Reload Last",
             "enabled": has_last,
-            "act": ("op", "houdini_bridge.reload_last"),
+            "act": ("op", "kp_h2b.reload_last"),
         })
         widgets.append({
             "kind": "btn",
             "rect": (inner_l + half_w + 5.0, y[0] - 24.0, half_w, 24.0),
             "text": "Match Mats",
             "enabled": True,
-            "act": ("op", "houdini_bridge.rematch_materials"),
+            "act": ("op", "kp_h2b.rematch_materials"),
         })
         y[0] -= 24.0 + 4.0
     end_panel(p_conn)
@@ -824,7 +824,7 @@ def _build_card(context, region):
         "kind": "foot_btn",
         "rect": (outer_l + half_foot + 6.0, y[0] - 22.0, half_foot, 22.0),
         "text": "Preferences",
-        "act": ("op", "houdini_bridge.open_preferences"),
+        "act": ("op", "kp_h2b.open_preferences"),
     })
     y[0] -= 22.0 + 4.0
 
@@ -1178,8 +1178,8 @@ def _ensure_tip_tick():
         bpy.app.timers.register(_tip_tick, first_interval=0.05)
 
 
-class HOUDINIBRIDGE_OT_CinemaCardModal(bpy.types.Operator):
-    bl_idname = "houdini_bridge.cinema_card_modal"
+class KPH2B_OT_CinemaCardModal(bpy.types.Operator):
+    bl_idname = "kp_h2b.cinema_card_modal"
     bl_label = "Houdini to Blender Cinema Card Interaction"
     bl_options = {"INTERNAL"}
 
@@ -1341,7 +1341,7 @@ def _is_modal_running() -> bool:
     try:
         for win in bpy.context.window_manager.windows:
             for op in win.modal_operators:
-                if op.bl_idname == "HOUDINIBRIDGE_OT_cinema_card_modal":
+                if op.bl_idname == "KP_H2B_OT_cinema_card_modal":
                     return True
     except Exception:
         return bool(_STATE["modal_alive"])
@@ -1375,7 +1375,7 @@ def _start_modal_if_needed():
                 if reg is None:
                     continue
                 with bpy.context.temp_override(window=win, area=area, region=reg):
-                    bpy.ops.houdini_bridge.cinema_card_modal("INVOKE_DEFAULT")
+                    bpy.ops.kp_h2b.cinema_card_modal("INVOKE_DEFAULT")
                 break
             if _STATE["modal_alive"]:
                 break
@@ -1432,10 +1432,10 @@ def unregister_card():
 
 
 def register():
-    bpy.utils.register_class(HOUDINIBRIDGE_OT_CinemaCardModal)
+    bpy.utils.register_class(KPH2B_OT_CinemaCardModal)
     register_card()
 
 
 def unregister():
     unregister_card()
-    bpy.utils.unregister_class(HOUDINIBRIDGE_OT_CinemaCardModal)
+    bpy.utils.unregister_class(KPH2B_OT_CinemaCardModal)

@@ -52,8 +52,8 @@ class HoudiniBridgeProperties(bpy.types.PropertyGroup):
     )
 
 
-class HOUDINIBRIDGE_OT_SwitchToCard(bpy.types.Operator):
-    bl_idname = "houdini_bridge.switch_to_card"
+class KPH2B_OT_SwitchToCard(bpy.types.Operator):
+    bl_idname = "kp_h2b.switch_to_card"
     bl_label = "Cinema Card UI"
     bl_description = "Switch to the Cinema Slate floating viewport card interface"
 
@@ -68,14 +68,14 @@ class HOUDINIBRIDGE_OT_SwitchToCard(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_PT_CardHostPanel(bpy.types.Panel):
+class KPH2B_PT_CardHostPanel(bpy.types.Panel):
     """Transparent tab host active only while the Cinema Slate floating card is on."""
 
-    bl_idname = "HOUDINIBRIDGE_PT_CardHostPanel"
-    bl_label = "Houdini"
+    bl_idname = "KPH2B_PT_CardHostPanel"
+    bl_label = "H2B"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "Houdini"
+    bl_category = "H2B"
     bl_options = {"HIDE_HEADER"}
 
     @classmethod
@@ -86,12 +86,12 @@ class HOUDINIBRIDGE_PT_CardHostPanel(bpy.types.Panel):
         cinema_ui.note_panel_drawn(context)
 
 
-class HOUDINIBRIDGE_PT_MainPanel(bpy.types.Panel):
+class KPH2B_PT_MainPanel(bpy.types.Panel):
     bl_label = f"Houdini to Blender (v{cinema_ui.VERSION_STR})"
-    bl_idname = "HOUDINIBRIDGE_PT_MainPanel"
+    bl_idname = "KPH2B_PT_MainPanel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "Houdini"
+    bl_category = "H2B"
 
     @classmethod
     def poll(cls, context):
@@ -102,7 +102,7 @@ class HOUDINIBRIDGE_PT_MainPanel(bpy.types.Panel):
         props = context.scene.houdini_bridge
         wm = context.window_manager
 
-        layout.operator("houdini_bridge.switch_to_card", text="Switch to Cinema Card", icon="WINDOW")
+        layout.operator("kp_h2b.switch_to_card", text="Switch to Cinema Card", icon="WINDOW")
 
         if cinema_ui._STATE.get("failed"):
             err_box = layout.box()
@@ -117,12 +117,12 @@ class HOUDINIBRIDGE_PT_MainPanel(bpy.types.Panel):
         status_label = f"Listening :{props.blender_port}" if is_running else "Offline"
         row.label(text=status_label, icon=status_icon)
         row.operator(
-            "houdini_bridge.toggle_listener",
+            "kp_h2b.toggle_listener",
             text="Stop" if is_running else "Start",
             icon="PAUSE" if is_running else "PLAY",
             depress=is_running,
         )
-        row.operator("houdini_bridge.ping_houdini", text="", icon="PLUGIN")
+        row.operator("kp_h2b.ping_houdini", text="", icon="PLUGIN")
 
         if wm.houdini_status_msg:
             sub = box.row()
@@ -132,7 +132,7 @@ class HOUDINIBRIDGE_PT_MainPanel(bpy.types.Panel):
         # Push to Houdini primary button
         push_row = layout.row(align=True)
         push_row.scale_y = 1.3
-        push_row.operator("houdini_bridge.push_selected", text="Push Selected to Houdini", icon="EXPORT")
+        push_row.operator("kp_h2b.push_selected", text="Push Selected to Houdini", icon="EXPORT")
 
         # Transfer & Sync options
         col = layout.column(align=True)
@@ -156,15 +156,15 @@ class HOUDINIBRIDGE_PT_MainPanel(bpy.types.Panel):
             imp_box = layout.box()
             imp_box.label(text=f"Last: {wm.houdini_last_scene} ({wm.houdini_last_time})", icon="FILE_CACHE")
             btn_row = imp_box.row(align=True)
-            btn_row.operator("houdini_bridge.reload_last", text="Reload", icon="FILE_REFRESH")
-            btn_row.operator("houdini_bridge.rematch_materials", text="Match Mats", icon="MATERIAL")
+            btn_row.operator("kp_h2b.reload_last", text="Reload", icon="FILE_REFRESH")
+            btn_row.operator("kp_h2b.rematch_materials", text="Match Mats", icon="MATERIAL")
 
 
 CLASSES = (
     HoudiniBridgeProperties,
-    HOUDINIBRIDGE_OT_SwitchToCard,
-    HOUDINIBRIDGE_PT_CardHostPanel,
-    HOUDINIBRIDGE_PT_MainPanel,
+    KPH2B_OT_SwitchToCard,
+    KPH2B_PT_CardHostPanel,
+    KPH2B_PT_MainPanel,
 )
 
 

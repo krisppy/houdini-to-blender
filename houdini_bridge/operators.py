@@ -123,8 +123,8 @@ def _get_last_payload(context):
     return None
 
 
-class HOUDINIBRIDGE_OT_ToggleListener(bpy.types.Operator):
-    bl_idname = "houdini_bridge.toggle_listener"
+class KPH2B_OT_ToggleListener(bpy.types.Operator):
+    bl_idname = "kp_h2b.toggle_listener"
     bl_label = "Start / Stop Listener"
     bl_description = "Start or stop listening on localhost TCP for Houdini exports"
 
@@ -138,8 +138,8 @@ class HOUDINIBRIDGE_OT_ToggleListener(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_OT_PingHoudini(bpy.types.Operator):
-    bl_idname = "houdini_bridge.ping_houdini"
+class KPH2B_OT_PingHoudini(bpy.types.Operator):
+    bl_idname = "kp_h2b.ping_houdini"
     bl_label = "Ping Houdini"
     bl_description = "Test TCP connection to Houdini's bridge listener"
 
@@ -155,8 +155,8 @@ class HOUDINIBRIDGE_OT_PingHoudini(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_OT_PushSelected(bpy.types.Operator):
-    bl_idname = "houdini_bridge.push_selected"
+class KPH2B_OT_PushSelected(bpy.types.Operator):
+    bl_idname = "kp_h2b.push_selected"
     bl_label = "Push Selected to Houdini"
     bl_description = "Export selected Blender objects and send them directly into Houdini"
 
@@ -186,8 +186,8 @@ class HOUDINIBRIDGE_OT_PushSelected(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_OT_ReloadLast(bpy.types.Operator):
-    bl_idname = "houdini_bridge.reload_last"
+class KPH2B_OT_ReloadLast(bpy.types.Operator):
+    bl_idname = "kp_h2b.reload_last"
     bl_label = "Reload Last"
     bl_description = "Reload the last imported Houdini file"
 
@@ -209,8 +209,8 @@ class HOUDINIBRIDGE_OT_ReloadLast(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_OT_RematchMaterials(bpy.types.Operator):
-    bl_idname = "houdini_bridge.rematch_materials"
+class KPH2B_OT_RematchMaterials(bpy.types.Operator):
+    bl_idname = "kp_h2b.rematch_materials"
     bl_label = "Rematch Materials"
     bl_description = "Rematch Blender materials and Cd color attributes on imported Houdini Bridge objects"
 
@@ -223,11 +223,11 @@ class HOUDINIBRIDGE_OT_RematchMaterials(bpy.types.Operator):
 
 
 CLASSES = (
-    HOUDINIBRIDGE_OT_ToggleListener,
-    HOUDINIBRIDGE_OT_PingHoudini,
-    HOUDINIBRIDGE_OT_PushSelected,
-    HOUDINIBRIDGE_OT_ReloadLast,
-    HOUDINIBRIDGE_OT_RematchMaterials,
+    KPH2B_OT_ToggleListener,
+    KPH2B_OT_PingHoudini,
+    KPH2B_OT_PushSelected,
+    KPH2B_OT_ReloadLast,
+    KPH2B_OT_RematchMaterials,
 )
 
 

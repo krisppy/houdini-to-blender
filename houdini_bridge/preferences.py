@@ -13,7 +13,7 @@ def _redraw_viewports(self, context):
         pass
 
 
-class HoudiniBridgePreferences(bpy.types.AddonPreferences):
+class KPH2BPreferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
     ui_style: bpy.props.EnumProperty(
@@ -87,13 +87,13 @@ class HoudiniBridgePreferences(bpy.types.AddonPreferences):
         updater.draw_prefs_box(
             layout,
             self,
-            "houdini_bridge.check_updates",
-            "houdini_bridge.open_release_page",
+            "kp_h2b.check_updates",
+            "kp_h2b.open_release_page",
         )
 
 
-class HOUDINIBRIDGE_OT_OpenPreferences(bpy.types.Operator):
-    bl_idname = "houdini_bridge.open_preferences"
+class KPH2B_OT_OpenPreferences(bpy.types.Operator):
+    bl_idname = "kp_h2b.open_preferences"
     bl_label = "Addon Preferences"
     bl_description = "Open Houdini to Blender preferences"
 
@@ -102,8 +102,8 @@ class HOUDINIBRIDGE_OT_OpenPreferences(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_OT_CheckUpdates(bpy.types.Operator):
-    bl_idname = "houdini_bridge.check_updates"
+class KPH2B_OT_CheckUpdates(bpy.types.Operator):
+    bl_idname = "kp_h2b.check_updates"
     bl_label = "Check for Updates"
     bl_description = "Check GitHub Releases for a newer version of Houdini to Blender"
 
@@ -114,8 +114,8 @@ class HOUDINIBRIDGE_OT_CheckUpdates(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class HOUDINIBRIDGE_OT_OpenReleasePage(bpy.types.Operator):
-    bl_idname = "houdini_bridge.open_release_page"
+class KPH2B_OT_OpenReleasePage(bpy.types.Operator):
+    bl_idname = "kp_h2b.open_release_page"
     bl_label = "Open Release Page"
     bl_description = "Open the latest Houdini to Blender release page on GitHub"
 
@@ -127,10 +127,10 @@ class HOUDINIBRIDGE_OT_OpenReleasePage(bpy.types.Operator):
 
 
 CLASSES = (
-    HoudiniBridgePreferences,
-    HOUDINIBRIDGE_OT_OpenPreferences,
-    HOUDINIBRIDGE_OT_CheckUpdates,
-    HOUDINIBRIDGE_OT_OpenReleasePage,
+    KPH2BPreferences,
+    KPH2B_OT_OpenPreferences,
+    KPH2B_OT_CheckUpdates,
+    KPH2B_OT_OpenReleasePage,
 )
 
 
